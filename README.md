@@ -32,11 +32,22 @@ Run `/turtini` in any Claude Code session and it will walk you through:
 | `account_list` | List CRM accounts |
 | `contact_list` | List people records |
 | `contact_create` | Add a new contact |
+| `contact_tag` | Add tags to contacts in bulk, matched by company name or email domain |
 | `opportunity_list` | List sales opportunities |
 | `article_list` | List published / draft articles |
 | `article_create` | Draft a new article |
-| `event_list` | List upcoming events |
-| `event_create` | Create a new event |
+| `event_list` | List org events |
+| `event_create` | Create a new org event |
+| `event_ticketing_configure` | Configure ticket types, add-ons, prices, and capacity for an event |
+| `event_partner_upsert` | Add or update a partner ticket link on an event |
+| `event_partner_list` | List partner ticket links on an event |
+| `event_partner_terms` | Set partner share percentage and fee-handling policy |
+| `quote_list` | List quotes and invoices issued by the org |
+| `product_list` | List the org's product catalog |
+| `grant_list` | List grant programs the org offers |
+| `note_create` | Append a note to an account, opportunity, or contact |
+| `search` | Unified text search across all entities the API key has read scope for |
+| `org_context_query` | Ask a natural-language question about the connected org |
 
 The toolset grows with `@turtini/mcp` releases. Run `npx -y @turtini/mcp --list-tools` for a live snapshot.
 
