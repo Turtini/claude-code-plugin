@@ -138,8 +138,8 @@ If that errors, the API key itself may be revoked or have insufficient scopes �
 
 Tell the user the current tool surface (kept in sync with `@turtini/mcp` releases — verify against `npx -y @turtini/mcp --list-tools` if they want a live list):
 
-- **Read**: `auth_whoami`, `account_list`, `contact_list`, `opportunity_list`, `article_list`, `event_list`
-- **Write**: `contact_create`, `article_create`, `event_create`
+- **Read**: `auth_whoami`, `account_list`, `contact_list`, `opportunity_list`, `quote_list`, `product_list`, `grant_list`, `article_list`, `event_list`, `event_partner_list`, `search`, `org_context_query`
+- **Write**: `contact_create`, `contact_tag`, `article_create`, `event_create`, `event_ticketing_configure`, `event_partner_upsert`, `event_partner_terms`, `note_create`
 
 Useful prompts to try:
 - *"Who am I in Turtini?"* → `auth_whoami`
