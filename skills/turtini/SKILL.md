@@ -138,8 +138,17 @@ If that errors, the API key itself may be revoked or have insufficient scopes �
 
 Tell the user the current tool surface (kept in sync with `@turtini/mcp` releases — verify against `npx -y @turtini/mcp --list-tools` if they want a live list):
 
-- **Read**: `auth_whoami`, `account_list`, `contact_list`, `opportunity_list`, `article_list`, `event_list`
-- **Write**: `contact_create`, `article_create`, `event_create`
+- **Read — meta / search**: `auth_whoami`, `me_get`, `search`, `org_context_query`, `catalog_list`
+- **Read — CRM**: `account_list`, `contact_list`, `opportunity_list`, `quote_list`, `product_list`
+- **Read — content & events**: `article_list`, `event_list`, `event_partner_list`, `grant_list`
+- **Read — finance & ops**: `invoice_list`, `bill_list`, `project_list`, `task_list`, `runbook_list`
+- **Read — property**: `building_list`, `unit_list`, `device_list`, `lease_list`, `tenant_list`
+- **Read — org ops**: `subscription_list`, `website_list`, `contract_list`, `signature_request_list`, `employee_list`, `restaurant_list`
+- **Write — CRM**: `contact_create`, `contact_tag`, `note_create`
+- **Write — content**: `article_create`, `article_update`
+- **Write — events & ticketing**: `event_create`, `event_update`, `event_ticketing_configure`, `event_partner_upsert`, `event_partner_terms`
+- **Write — finance & projects**: `bill_create`, `project_create`, `task_create`
+- **Write — platform**: `catalog_run`
 
 Useful prompts to try:
 - *"Who am I in Turtini?"* → `auth_whoami`
