@@ -138,8 +138,10 @@ If that errors, the API key itself may be revoked or have insufficient scopes �
 
 Tell the user the current tool surface (kept in sync with `@turtini/mcp` releases — verify against `npx -y @turtini/mcp --list-tools` if they want a live list):
 
-- **Read**: `auth_whoami`, `account_list`, `contact_list`, `opportunity_list`, `article_list`, `event_list`
-- **Write**: `contact_create`, `article_create`, `event_create`
+- **Read**: `auth_whoami`, `me_get`, `search`, `org_context_query`, `catalog_list`, `account_list`, `contact_list`, `opportunity_list`, `quote_list`, `invoice_list`, `bill_list`, `product_list`, `article_list`, `event_list`, `event_partner_list`, `grant_list`, `restaurant_list`, `project_list`, `task_list`, `building_list`, `unit_list`, `device_list`, `lease_list`, `tenant_list`, `subscription_list`, `runbook_list`, `website_list`, `contract_list`, `signature_request_list`, `employee_list`
+- **Write**: `contact_create`, `contact_tag`, `note_create`, `article_create`, `article_update`, `event_create`, `event_update`, `event_ticketing_configure`, `event_partner_upsert`, `event_partner_terms`, `bill_create`, `project_create`, `task_create`, `catalog_run` (write commands return a preview and confirmation token first)
+
+Tools a key's scopes don't cover are hidden. The org's enabled command catalog is also exposed as extra `cmd_*` tools.
 
 Useful prompts to try:
 - *"Who am I in Turtini?"* → `auth_whoami`
