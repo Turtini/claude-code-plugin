@@ -28,15 +28,50 @@ Run `/turtini` in any Claude Code session and it will walk you through:
 
 | Tool | Purpose |
 |------|---------|
-| `auth_whoami` | Confirm which Turtini user / org the key belongs to |
+| `auth_whoami` | Confirm which Turtini org the key belongs to |
+| `me_get` | Org, active modules, role and key scopes in one read |
+| `search` | Free-text search across every entity the key can read |
+| `org_context_query` | Ask a natural-language question about your org |
+| `catalog_list` | List the platform commands enabled for your org |
+| `catalog_run` | Run a platform command (writes preview first, then confirm) |
 | `account_list` | List CRM accounts |
 | `contact_list` | List people records |
 | `contact_create` | Add a new contact |
+| `contact_tag` | Bulk-tag contacts by company or email domain |
+| `note_create` | Add a note to an account, opportunity or contact |
 | `opportunity_list` | List sales opportunities |
+| `quote_list` | List quotes |
+| `invoice_list` | List customer invoices |
+| `bill_list` | List vendor bills |
+| `bill_create` | Record a vendor bill |
+| `product_list` | List the product catalog |
 | `article_list` | List published / draft articles |
 | `article_create` | Draft a new article |
-| `event_list` | List upcoming events |
+| `article_update` | Update a draft article |
+| `event_list` | List events |
 | `event_create` | Create a new event |
+| `event_update` | Update an event |
+| `event_ticketing_configure` | Set up ticket types, add-ons and capacity |
+| `event_partner_upsert` | Add or update a partner ticket link |
+| `event_partner_list` | List an event's partner ticket links |
+| `event_partner_terms` | Set partner revenue share and fee handling |
+| `grant_list` | List grant programs |
+| `restaurant_list` | List restaurants |
+| `project_list` | List projects |
+| `project_create` | Create a project |
+| `task_list` | List tasks |
+| `task_create` | Create a task |
+| `building_list` | List buildings |
+| `unit_list` | List units |
+| `device_list` | List property IoT devices |
+| `lease_list` | List leases |
+| `tenant_list` | List tenants |
+| `subscription_list` | List member subscriptions |
+| `runbook_list` | List runbooks |
+| `website_list` | List Builder sites |
+| `contract_list` | List contracts |
+| `signature_request_list` | List e-signature requests |
+| `employee_list` | List employees |
 
 The toolset grows with `@turtini/mcp` releases. Run `npx -y @turtini/mcp --list-tools` for a live snapshot.
 
