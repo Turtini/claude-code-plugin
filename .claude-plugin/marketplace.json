@@ -1,0 +1,14 @@
+{
+  "name": "turtini",
+  "owner": {
+    "name": "Turtini",
+    "email": "support@turtini.com"
+  },
+  "description": "The Turtini plugin for Claude Code: your own Turtini account, in every context and module your role allows.",
+  "plugins": [
+    {
+      "name": "turtini",
+      "source": "./"
+    }
+  ]
+}

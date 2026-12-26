@@ -1,21 +1,26 @@
 {
   "name": "turtini",
-  "description": "Wires the Turtini MCP server into Claude Code so your IDE agent can read and write your Turtini org's data — contacts, accounts, opportunities, articles, events — while it codes. Includes a /turtini skill for guided setup, API key minting, and connection verification.",
-  "version": "0.1.0",
+  "displayName": "Turtini",
+  "description": "Connects Claude to your own Turtini account through Turtini's hosted connector. Claude acts as you, in your Personal context and in each organization you belong to, within what your role allows. You sign in to Turtini in your browser and choose what Claude may do; risky actions ask you first. No API key to copy. Includes a /turtini skill for setup and checking the connection.",
+  "version": "0.2.0",
   "author": {
     "name": "Turtini",
-    "email": "support@turtini.com"
+    "email": "support@turtini.com",
+    "url": "https://turtini.com"
   },
-  "homepage": "https://turtini.com",
-  "repository": "https://github.com/Turtini/claude-code-plugin",
+  "homepage": "https://turtini.com/connect",
+  "repository": "https://github.com/turtini/claude-code-plugin",
   "license": "MIT",
+  "keywords": ["turtini", "crm", "calendar", "events", "website", "accounting", "travel"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://turtini.com/docs/personal-ai-claude",
+  "supportUrl": "https://turtini.com/docs",
+  "privacyPolicyUrl": "https://turtini.com/privacy",
+  "termsOfServiceUrl": "https://turtini.com/terms",
   "mcpServers": {
     "turtini": {
-      "command": "npx",
-      "args":    ["-y", "@turtini/mcp"],
-      "env":     {
-        "TURTINI_API_KEY": "${TURTINI_API_KEY}"
-      }
+      "type": "http",
+      "url": "https://mcp.turtini.com/me"
     }
   }
 }

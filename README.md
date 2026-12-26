@@ -1,71 +1,62 @@
-# Turtini for Claude Code
+# Turtini for Claude
 
-A Claude Code plugin that wires the [Turtini MCP server](https://www.npmjs.com/package/@turtini/mcp) into Claude Code, so the IDE agent can read and write your Turtini org's data while it builds against it.
+The Turtini plugin connects Claude to your own Turtini account through Turtini's hosted connector, `https://mcp.turtini.com/me`. There is no API key to copy and nothing to run on your computer: you sign in to Turtini in your browser and choose what Claude may do.
 
-Install once. Mint a key. Then ask Claude things like *"create a contact for Ada at ada@example.com"* or *"list the last five articles"* — the agent uses the MCP tools directly.
+Then ask in your own words: *"how many people registered for Saturday's event?"*, *"add these photos to my page and write about my trip"*, *"create a proposal for a nine-day trip to Spain for a new client"*.
 
 ## Install
 
-```bash
-claude plugin install github.com/Turtini/claude-code-plugin
-```
+In Claude on the web or the desktop app, open Claude's directory, search Turtini and add the Turtini plugin, then sign in to Turtini when Claude asks.
 
-That registers the plugin and the bundled `turtini` MCP server entry. The server starts automatically once the `TURTINI_API_KEY` environment variable is set.
+In Claude Code:
 
-## Set up
+1. In Claude Code, run /plugin install turtini --marketplace turtini/claude-code-plugin.
+2. Run /mcp and choose turtini.
+3. Sign in to Turtini and choose what Claude may do.
 
-Run `/turtini` in any Claude Code session and it will walk you through:
+Run `/turtini` any time for guided setup or to check the connection.
 
-1. **Mint an API key** at https://turtini.com/settings?tab=integrations → Partner Dev → API Keys (pick the scopes you want the agent to have).
-2. **Set the env var** in your shell rc:
-   ```bash
-   echo 'export TURTINI_API_KEY=turtini_xxx' >> ~/.zshrc && source ~/.zshrc
-   ```
-3. **Restart Claude Code** so the MCP server picks up the env var.
-4. **Verify** with `claude mcp list` — `turtini` should show **connected**.
+## What it reaches
 
-## What you get
+Claude acts as you, never as anyone else:
 
-| Tool | Purpose |
-|------|---------|
-| `auth_whoami` | Confirm which Turtini user / org the key belongs to |
-| `account_list` | List CRM accounts |
-| `contact_list` | List people records |
-| `contact_create` | Add a new contact |
-| `opportunity_list` | List sales opportunities |
-| `article_list` | List published / draft articles |
-| `article_create` | Draft a new article |
-| `event_list` | List upcoming events |
-| `event_create` | Create a new event |
+- **Your Personal context**: your calendar, contacts, documents and shared spaces, and your mail if you allow it (Claude can draft email but never sends it; you press Send).
+- **Each organization you belong to**, within what your role there allows in Turtini: events, your website, travel proposals, contacts and more. You can leave any organization out when you sign in, and an organization's admins can limit or turn off assistants for it.
+- **Your own photos, files and mail only when you allow them.** The first time Claude needs one, Turtini sends you a link to approve that permission.
 
-The toolset grows with `@turtini/mcp` releases. Run `npx -y @turtini/mcp --list-tools` for a live snapshot.
+**Risky actions ask first.** Before Claude sends, charges, deletes or publishes anything, Turtini shows what will happen and Claude asks you to confirm. Reads and drafts do not ask.
 
-## Slash command
+Everything Claude does is recorded. To see it, change what Claude may do, or remove Claude entirely, open **Settings > Connected AI apps** in Turtini (`https://turtini.com/settings?tab=connected-ai`). Removing it stops Claude on its next request.
 
-- `/turtini` — guided setup, key minting, verification, troubleshooting.
+## What the plugin contains
 
-The skill auto-routes based on what you say (`/turtini install`, `/turtini verify`, `/turtini key`, `/turtini help`).
+- `.claude-plugin/plugin.json`: one MCP server entry, `turtini`, of type `http`, pointing at `https://mcp.turtini.com/me`. No key, no environment variable, no command that runs on your computer.
+- `.claude-plugin/marketplace.json`: lists this plugin so Claude Code can install it from this repository.
+- `skills/turtini/SKILL.md`: the `/turtini` skill for setup and checking the connection.
+- `assets/icon.png`: the Turtini mark.
 
-## Security
+The plugin sends nothing anywhere itself. Claude talks to Turtini's connector over HTTPS, signed in as you with OAuth.
 
-- Your API key never leaves your machine. The MCP server runs as a local subprocess of Claude Code; the key is read from your environment, not bundled in this plugin or sent to Turtini outside the standard API calls Claude Code makes on your behalf.
-- Scope your key to the minimum the agent needs (`contacts:read`, `articles:write`, etc.). The Turtini Settings page lists every available scope.
-- To revoke: delete the key in Turtini Settings; the agent loses access within seconds.
+## For scripts and CI
+
+A program that runs with no person at a browser can use the `@turtini/mcp` package instead, with an organization API key minted in Turtini under **Settings > Integrations > Partner Dev > API Keys** and set as `TURTINI_API_KEY`. It reaches one organization and a smaller set of tools. Keep the key out of shared files and repositories.
 
 ## Uninstall
+
+In Claude Code:
 
 ```bash
 claude plugin uninstall turtini
 ```
 
-Then optionally remove the `export TURTINI_API_KEY=...` line from your shell rc.
+Then remove the connection in **Settings > Connected AI apps** in Turtini.
 
 ## Links
 
-- Turtini: https://turtini.com
-- `@turtini/mcp` package: https://www.npmjs.com/package/@turtini/mcp
-- Claude Code plugins docs: https://code.claude.com/docs/en/plugins.md
-- Issues / feedback: https://github.com/Turtini/claude-code-plugin/issues
+- Connect your AI: https://turtini.com/connect
+- Help: https://turtini.com/docs/personal-ai-claude
+- Privacy: https://turtini.com/privacy
+- Issues and feedback: https://github.com/turtini/claude-code-plugin/issues
 
 ---
 
